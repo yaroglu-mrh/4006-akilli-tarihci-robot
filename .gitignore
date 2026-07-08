@@ -1,0 +1,19 @@
+# API keys and environment variables
+.env
+
+# Python build artifacts and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE and local system files
+.gemini/
+scratch/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Node/Vercel build artifacts
+node_modules/
+.vercel/

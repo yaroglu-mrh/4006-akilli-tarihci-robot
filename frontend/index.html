@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Tarihçi Robot - TÜBİTAK 4006</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-background"></div>
+
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-logos-container">
+            <img src="img/logo_left.png" class="intro-logo logo-left" alt="BİLSEM Logo">
+            <img src="img/logo_right.png" class="intro-logo logo-right" alt="TÜBİTAK Logo">
+        </div>
+        <div class="intro-content">
+            <h1 class="glow-text">AKILLI TARİHÇİ ROBOT</h1>
+            <p class="institution">BAYRAMPAŞA BİLİM VE SANAT MERKEZİ</p>
+            <p class="tagline">TÜBİTAK 4006 BİLİM FUARI PROJESİ</p>
+            <div class="intro-buttons">
+                <button id="btn-intro-start" class="btn-primary-large">SİSTEMİ BAŞLAT</button>
+            </div>
+        </div>
+    </div>
+    
+    <header>
+        <div class="logo">
+            <img src="img/logo_left.png" class="header-logo" alt="BİLSEM Logo">
+            <h1>AKILLI TARİHÇİ</h1>
+        </div>
+        <div class="quick-nav">
+            <button class="nav-btn restart" onclick="restartSystem()">🔄 Başa Dön</button>
+            <button class="nav-btn skip" onclick="skipAudio()">⏩ Atla</button>
+            <button class="nav-btn stop" onclick="stopRobot()">🛑 Durdur</button>
+        </div>
+        <div class="status-bar">
+            <div id="connection-status" class="status-pill offline">Bekleniyor</div>
+            <div id="active-scenario" class="status-pill">Boşta</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="panel control-panel">
+            <div class="scenario-grid">
+                <div class="scenario-card s1" onclick="triggerScenario('S1')">
+                    <div class="card-overlay"><span>↑ YUKARI</span><h3>İstanbul'un Fethi</h3></div>
+                </div>
+                <div class="scenario-card s2" onclick="triggerScenario('S2')">
+                    <div class="card-overlay"><span>↓ AŞAĞI</span><h3>Milli Mücadele</h3></div>
+                </div>
+                <div class="scenario-card s3" onclick="triggerScenario('S3')">
+                    <div class="card-overlay"><span>← SOL</span><h3>Göbeklitepe</h3></div>
+                </div>
+                <div class="scenario-card s4" onclick="triggerScenario('S4')">
+                    <div class="card-overlay"><span>SAĞ ➡️</span><h3>İslam Tarihi</h3></div>
+                </div>
+            </div>
+
+            <div class="joystick-wrapper">
+                <div id="joy-base" class="joystick-base">
+                    <div id="joy-handle" class="joystick-handle">SEC</div>
+                </div>
+                <div class="joystick-labels">
+                    <span class="label-left">⬅ SOL</span>
+                    <span class="label-right">SAĞ ➡️</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel chat-panel">
+            <div class="chat-header"><h3>📜 Tarihçi Asistanı</h3></div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="input-area">
+                <input type="text" id="chat-input" placeholder="Soru sor...">
+                <button id="btn-send">GÖNDER</button>
+            </div>
+        </section>
+    </main>
+    <audio id="main-audio"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
